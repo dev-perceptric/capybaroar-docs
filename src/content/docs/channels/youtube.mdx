@@ -77,11 +77,15 @@ Capybaroar asks Google to upload videos, read your YouTube account, manage comme
 
 Capybaroar checks these before a post is scheduled, so a post that breaks one is stopped before it's scheduled, with the reason under the text.
 
+## YouTube and AI
+
+YouTube works only for people signed in to Capybaroar. The [agent](/ai/agent/), [AI apps such as Claude and ChatGPT](/ai/mcp/) and the [REST API](/developers/rest-api/) can't see your YouTube channel, videos, comments or results, and they can't upload, reply or delete there. That way, someone on your team reviews every video and every reply before it goes out. In the Inbox, **Suggest** can draft an answer to a comment when you press it, and nothing is sent until you press **Send**.
+
 ## Results and Inbox
 
 YouTube sends back **views**, **likes** and **comments** for each video. Subscriber counts are saved once a day. Capybaroar reads each post's numbers 1 hour, 1 day, 7 days and 30 days after it goes out, so a post's numbers fill in over its first month. They show in **Analytics**, on the post itself and in [reports](/results/reports/).
 
-The Inbox shows comments and replies on your videos. You can answer and hide them. YouTube doesn't let a hidden comment be shown again. Capybaroar checks for new items every 30 minutes and looks back up to 7 days. Items you answer move to **Done**. See [Inbox](/results/inbox/).
+The Inbox shows comments and replies on your videos. You can answer and hide them. YouTube doesn't let a hidden comment be shown again. Capybaroar checks for new items every 30 minutes and looks back up to 7 days. Items you answer move to **Done**. YouTube comments are deleted within 30 days, open ones too. See [Inbox](/results/inbox/).
 
 ## After it goes out
 
@@ -92,11 +96,11 @@ Open the video's post, press **Edit**, change the text or settings, and press **
 Open **Channels**, find the channel and press **Remove** (the bin icon), then **Remove** again. Owners, admins and editors (for their brands) can do this.
 
 - Scheduled posts stop going to this channel.
-- The channel's Inbox items and results go with it, and posts that went out to it lose this channel's numbers in Analytics.
+- The channel's Inbox items and results go with it, and posts that went out to it lose this channel's numbers in Analytics. Every copy, backups included, is gone within 7 days.
 - The plan's channel count goes down by one, so you can add another.
 - Capybaroar also ends its access on your Google account.
 
-When YouTube stops taking posts from Capybaroar, the channel shows **Reconnect** in red on **Channels**. Owners and admins get an email, at most once a day, and webhooks get a `channel.reconnect` event. Press **Reconnect** (the arrows icon) and sign in again, or fill in the connect form again for networks that use one. Posts due while it was signed out fail with `Reconnect <channel name>`. Open each one and schedule it again.
+When YouTube stops taking posts from Capybaroar, the channel shows **Reconnect** in red on **Channels**. Owners and admins get an email, at most once a day. If it isn't reconnected within about 3 weeks, Capybaroar removes the channel and the data it read from YouTube. Press **Reconnect** (the arrows icon) and sign in again, or fill in the connect form again for networks that use one. Posts due while it was signed out fail with `Reconnect <channel name>`. Open each one and schedule it again.
 
 ## If a post is turned down
 

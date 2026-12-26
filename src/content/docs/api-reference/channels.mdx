@@ -14,6 +14,8 @@ Returns the connected channels the key's person can use. Call this before you wr
 GET https://app.capybaroar.com/api/v1/channels?brand_id={brand_id}
 ```
 
+YouTube channels aren't listed. The API can't read or post to YouTube, so people do that in the app and review each upload and reply themselves.
+
 ## Parameters
 
 | Name | In | Type | Required | Description |
@@ -104,14 +106,14 @@ channels = res.json()["channels"]
 | Field | Type | Description |
 | - | - | - |
 | `id` | string | The channel's id, for `channel_ids` on a post |
-| `network` | string | One of `linkedin`, `linkedin-page`, `facebook`, `instagram`, `threads`, `tiktok`, `youtube`, `x`, `pinterest`, `bluesky`, `mastodon`, `telegram`, `discord`, `wordpress` |
+| `network` | string | One of `linkedin`, `linkedin-page`, `facebook`, `instagram`, `threads`, `tiktok`, `x`, `pinterest`, `bluesky`, `mastodon`, `telegram`, `discord`, `wordpress` |
 | `network_name` | string | The network's name, like `LinkedIn Page` |
 | `name` | string | The account's name on the network |
 | `username` | string or null | The handle, when the network has one |
 | `status` | string | `active`, or `reconnect` when the channel lost its sign-in. Posts to a `reconnect` channel are refused until it's reconnected. |
 | `brand_id` | string or null | The brand the channel belongs to |
 | `character_limit` | number | The most characters one post can have on this network |
-| `needs_media` | boolean | `true` when every post needs a picture or video (Instagram, TikTok, YouTube, Pinterest) |
+| `needs_media` | boolean | `true` when every post needs a picture or video (Instagram, TikTok, Pinterest) |
 | `thread` | boolean | `true` when a post's `thread` goes out as replies (X, Threads, Bluesky, Mastodon) |
 | `settings` | list | The network's own settings. See below. |
 
@@ -127,7 +129,7 @@ Each setting has a `key` to send under `settings` on a post, a `label` as the ap
 | `tags` | Words split by commas, like `"launch, design"` |
 | `cover` | A picture's id from [`GET /media`](/api-reference/media/) |
 
-`required: true` means a post to this channel is refused without it, like a YouTube `title`. `only_when` means the setting is used only when another setting has that value, like an Instagram Reel cover. Settings you leave out use the network's default, such as `format: "post"` on Instagram. Each [channel page](/channels/) lists every setting and its default.
+`required: true` means a post to this channel is refused without it, like a Pinterest `board`. `only_when` means the setting is used only when another setting has that value, like an Instagram Reel cover. Settings you leave out use the network's default, such as `format: "post"` on Instagram. Each [channel page](/channels/) lists every setting and its default.
 
 <Aside type="note">
 Character limits are counted the way people see letters, so an emoji counts as one. Networks that count differently, like X with links, may still turn down a post near the limit.

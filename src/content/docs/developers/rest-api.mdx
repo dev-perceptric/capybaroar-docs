@@ -91,7 +91,7 @@ curl https://app.capybaroar.com/api/v1/posts \
 | `media_ids` | Files from the media library, in order |
 | `thread` | A thread's posts after the first, each `{ "text", "media_ids" }`, up to 24. They go out as replies on X, Bluesky, Threads and Mastodon. Other channels post the first only. |
 | `channel_text` | Own text for some channels, by channel id |
-| `settings` | Network settings by channel id, like a first comment, a YouTube title or a Pinterest board |
+| `settings` | Network settings by channel id, like a first comment or a Pinterest board. YouTube isn't in the API: people post and answer there in the app |
 | `campaign_id` | The campaign the post belongs to, or `null` to take it out of one |
 
 Posts get the same checks as in the app: character limits, required settings, media, plan limits, brands and approvals. In a brand that needs approval, an editor's post waits in review. `GET /channels` lists each channel's settings and which are required.

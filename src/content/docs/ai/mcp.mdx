@@ -89,10 +89,12 @@ Open **Cursor Settings**, then **MCP**, press **Add new MCP server** and paste t
 
 List channels, brands and channel groups; create, update, list and delete posts; find the next queue time; upload and list media; make pictures and videos (with an MCP link); read analytics and credits; and manage webhooks. The [REST API](/developers/rest-api/) page lists every action in detail.
 
+YouTube is the one exception. AI apps, the agent and the API can't see your YouTube channel, videos, comments or results, and they can't post or reply there, so a person always reviews what goes out. You can still do all of that yourself in Capybaroar. A post that also goes to YouTube can only be changed in the app.
+
 | Tool | What it does |
 | - | - |
 | `list_brands` | The brands (clients) in the workspace |
-| `list_channels` | Connected channels with their character limit and the settings each network takes |
+| `list_channels` | Connected channels, YouTube aside, with their character limit and the settings each network takes |
 | `list_channel_groups` | Your channel groups |
 | `list_campaigns` | Your campaigns |
 | `list_posts` | Posts in a time range, up to 92 days |
