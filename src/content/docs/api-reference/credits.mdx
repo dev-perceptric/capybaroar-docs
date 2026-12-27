@@ -61,7 +61,7 @@ if (credits.credits_left < 500) console.warn("Credits are running low");
 | Field | Type | Description |
 | - | - | - |
 | `plan` | string | `creator`, `pro` or `agency`. `pro` during the trial, and `free` when a trial has ended with no plan. Older workspaces can also have `solo`. |
-| `plan_credits` | number | 200 during the 14-day trial, and 0 on Creator, Pro and Agency, where AI is pay as you go. Workspaces from before these plans can have monthly credits here. |
+| `plan_credits` | number | 50 during the 14-day trial, and 0 on Creator, Pro and Agency, where AI is pay as you go. Workspaces from before these plans can have monthly credits here. |
 | `plan_credits_left` | number | What's left of them |
 | `bought_credits_left` | number | Credits from packs you bought. They last 12 months. |
 | `credits_left` | number | Everything you can spend now |
@@ -74,7 +74,7 @@ if (credits.credits_left < 500) console.warn("Credits are running low");
 - An action holds its credits when it starts. It's charged what it really used when it ends, and gets everything back if it fails.
 - No single action costs more than 1,000 credits.
 
-Packs of 1,000 credits for $12, 5,000 for $50 and 20,000 for $160 can be bought on any plan and during the trial. See [AI credits](/ai/ai-credits/).
+Credits can be bought on any plan and during the trial, from $1 for 100 to $160 for 20,000. See [AI credits](/ai/ai-credits/).
 
 ## MCP
 
