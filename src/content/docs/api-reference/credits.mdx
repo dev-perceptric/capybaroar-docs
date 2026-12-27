@@ -1,6 +1,6 @@
 ---
 title: "GET /credits"
-description: "Read the workspace's AI credits: this month's plan credits and what's left, bought credits, the total left and when plan credits refill."
+description: "Read the workspace's AI credits: bought credits, any trial or plan credits, and the total left."
 sidebar:
   label: "GET /credits"
   order: 15
@@ -49,39 +49,32 @@ if (credits.credits_left < 500) console.warn("Credits are running low");
 {
   "credits": {
     "plan": "pro",
-    "plan_credits": 2500,
-    "plan_credits_left": 1640,
-    "bought_credits_left": 1000,
+    "plan_credits": 0,
+    "plan_credits_left": 0,
+    "bought_credits_left": 2640,
     "credits_left": 2640,
-    "refills_at": "2026-12-04T16:12:00.000Z"
+    "refills_at": null
   }
 }
 ```
 
 | Field | Type | Description |
 | - | - | - |
-| `plan` | string | `free`, `creator`, `pro` or `agency` |
-| `plan_credits` | number | Credits the plan gives this month. 200 during the 14-day trial. |
+| `plan` | string | `creator`, `pro` or `agency`. `pro` during the trial, and `free` when a trial has ended with no plan. Older workspaces can also have `solo`. |
+| `plan_credits` | number | 200 during the 14-day trial, and 0 on Creator, Pro and Agency, where AI is pay as you go. Workspaces from before these plans can have monthly credits here. |
 | `plan_credits_left` | number | What's left of them |
 | `bought_credits_left` | number | Credits from packs you bought. They last 12 months. |
 | `credits_left` | number | Everything you can spend now |
-| `refills_at` | string or null | When plan credits refill, or `null` on Free and during the trial |
+| `refills_at` | string or null | When monthly plan credits refill, or `null` when there are none |
 
 ## How credits are spent
 
-- Plan credits go first, then bought credits.
-- Plan credits refill every month on the day your subscription started, yearly plans too. What's left of them doesn't carry over.
+- Trial or plan credits go first, then bought credits. Among bought credits, the ones that end soonest go first.
+- Bought credits last 12 months.
 - An action holds its credits when it starts. It's charged what it really used when it ends, and gets everything back if it fails.
 - No single action costs more than 1,000 credits.
 
-| Plan | Credits a month |
-| - | - |
-| Free | None. Free has no AI. |
-| Creator | 1,000 |
-| Pro | 2,500 |
-| Agency | 8,000 |
-
-Packs of 1,000 credits for $12, 5,000 for $50 and 20,000 for $160 can be bought on any paid plan. See [AI credits](/ai/ai-credits/).
+Packs of 1,000 credits for $12, 5,000 for $50 and 20,000 for $160 can be bought on any plan and during the trial. See [AI credits](/ai/ai-credits/).
 
 ## MCP
 

@@ -21,9 +21,9 @@ When a request can't go through, the API answers with a status and one error obj
 | 400 | `invalid_request` | Something in the request needs fixing. The message says what. This also covers the app's own rules, like `Pick a time in the future` or a plan limit. |
 | 400 | `invalid_json` | The body isn't valid JSON |
 | 401 | `unauthorized` | No key, or a key that was deleted. See [Authentication](/api-reference/authentication/#sign-in-errors). |
-| 402 | `upgrade_required` | The plan has no AI (Free). Upgrade to use AI files. |
+| 402 | `upgrade_required` | The trial has ended and there's no plan. Pick one to use AI files. |
 | 402 | `out_of_credits` | Not enough AI credits for this. Buy more in **Settings**, **Billing**. |
-| 402 | `brand_limit` | The brand used its monthly credit limit (Agency). Raise it in **Settings**, **Billing**. |
+| 402 | `brand_limit` | The brand used its monthly credit limit (Agency). Raise it in **Settings**, **Brands**. |
 | 403 | `forbidden` | The key's role can't do this, like an editor adding a webhook |
 | 404 | `not_found` | It isn't there, or the key's person can't see it |
 | 405 | `method_not_allowed` | The MCP server takes `POST` only |
@@ -109,7 +109,7 @@ Each network also has its own checks, like `Instagram needs a picture or video`.
 | API keys per workspace | 25 |
 
 <Aside type="note">
-Plan limits apply to the API the same way they apply in the app. On Free, 30 posts a month can be scheduled or published, and AI files answer `402` with `Your plan doesn't include AI. Upgrade to use it.` See [Plan limits](/reference/plan-limits/).
+Plan limits apply to the API the same way they apply in the app. When a trial has ended with no plan, scheduling answers with `Your trial has ended. Pick a plan to keep posting.` and AI files answer `402` with `Your plan doesn't include AI. Upgrade to use it.` Drafts still work. See [Plan limits](/reference/plan-limits/).
 </Aside>
 
 ## Retrying

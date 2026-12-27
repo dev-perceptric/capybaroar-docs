@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard, LinkButton, Steps } from '@astrojs/starlight/components';
 
-The REST API lets your own code schedule posts and read results. It runs the same actions as the [MCP server](/ai/mcp/), and every plan includes it, Free too.
+The REST API lets your own code schedule posts and read results. It runs the same actions as the [MCP server](/ai/mcp/), and every plan includes it.
 
 This page is the quick start. The [API reference](/api-reference/) has every endpoint in detail, with parameters, sample replies and errors.
 
@@ -58,7 +58,7 @@ curl https://app.capybaroar.com/api/v1/channels \
 | `POST /media` | Add a file from a link |
 | `POST /generations` | Start an AI file: an infographic, animation, picture, video or audio |
 | `GET /generations/{id}` | Check an AI file: queued, running, done or failed |
-| `GET /credits` | AI credits left and when plan credits refill |
+| `GET /credits` | AI credits left |
 | `GET /queue` | Next free queue time |
 | `GET /analytics?days=30&channel_id=` | Results for 7, 30 or 90 days |
 | `GET /webhooks` | Webhooks |
@@ -131,7 +131,7 @@ The answer has the file's `id`. Put it in `media_ids` when you make a post.
 
 ## Make an AI file
 
-`POST /generations` takes a `kind` (`infographic`, `motion`, `image`, `video` or `audio`) and a `prompt`. It answers right away with status 202 and an id. Check `GET /generations/{id}` until it's done, then attach the media it made. It needs a plan with AI and uses [AI credits](/ai/ai-credits/).
+`POST /generations` takes a `kind` (`infographic`, `motion`, `image`, `video` or `audio`) and a `prompt`. It answers right away with status 202 and an id. Check `GET /generations/{id}` until it's done, then attach the media it made. It uses [AI credits](/ai/ai-credits/).
 
 ## Errors and limits
 
