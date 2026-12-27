@@ -63,14 +63,14 @@ if (credits.credits_left < 500) console.warn("Credits are running low");
 | `plan` | string | `creator`, `pro` or `agency`. `pro` during the trial, and `free` when a trial has ended with no plan. Older workspaces can also have `solo`. |
 | `plan_credits` | number | 50 during the 14-day trial, and 0 on Creator, Pro and Agency, where AI is pay as you go. Workspaces from before these plans can have monthly credits here. |
 | `plan_credits_left` | number | What's left of them |
-| `bought_credits_left` | number | Credits from packs you bought. They last 12 months. |
+| `bought_credits_left` | number | Credits from packs you bought. They roll over each month, for up to 12 months. |
 | `credits_left` | number | Everything you can spend now |
 | `refills_at` | string or null | When monthly plan credits refill, or `null` when there are none |
 
 ## How credits are spent
 
 - Trial or plan credits go first, then bought credits. Among bought credits, the ones that end soonest go first.
-- Bought credits last 12 months.
+- Bought credits roll over each month, for up to 12 months.
 - An action holds its credits when it starts. It's charged what it really used when it ends, and gets everything back if it fails.
 - No single action costs more than 1,000 credits.
 
